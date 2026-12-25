@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Minimalist Project Hub",
+  "schemaVersion": 1,
+  "description": "A minimalist project hub website inspired by the dark, moody, and glowing aesthetic of the provided image.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Hub</title>
+    <style>
+        :root {
+            --bg-color: #050508;
+            --card-bg: #101015;
+            --text-main: #e0e0e0;
+            --accent-purple: #7c3aed;
+            --accent-blue: #2563eb;
+            --glow: 0 0 15px rgba(124, 58, 237, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid #202025;
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow);
+            transform: translateY(-5px);
+        }
+
+        .project-card h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #a0a0a0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Hub</h1>
+
+    <div class="hub-grid">
+        <a href="#" class="project-card">
+            <h2>Project Alpha</h2>
+            <p>A brief description of your first project. Keep it clean and minimalist.</p>
+        </a>
+        <a href="#" class="project-card">
+            <h2>Project Beta</h2>
+            <p>A brief description of your second project. Let the design speak for itself.</p>
+        </a>
+        <a href="#" class="project-card">
+            <h2>Project Gamma</h2>
+            <p>A brief description of your third project. The glowing borders react to your interaction.</p>
+        </a>
+    </div>
+
+</body>
+</html>

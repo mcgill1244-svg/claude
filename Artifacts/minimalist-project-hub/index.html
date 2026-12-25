@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Minimalist Project Hub",
+  "schemaVersion": 1,
+  "description": "A minimalist project hub website inspired by the dark, moody, and glowing aesthetic of the provided image.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hub</title>
+    <style>
+        :root {
+            --bg-color: #fdf5e6; /* Warm light beige */
+            --text-color: #333;
+            --accent-color: #f59e0b; /* Warm orange/yellow */
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 300px;
+            border-radius: 50%;
+            background-color: #eab308;
+            padding: 10px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="arise-sound" src="sjw-arise.mp3"></audio>
+
+    <nav>
+        <div><strong>MyHub.in</strong></div>
+        <div>About Me | Projects | Contact</div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1>I'm Jinwoo, <br>A Hunter and a System User</h1>
+            <button onclick="playArise()">About me</button>
+            <button onclick="playArise()">Contact Me</button>
+        </div>
+        <div class="hero-image">
+            <img src="jinwoo.png" alt="Jinwoo">
+        </div>
+    </div>
+
+    <script>
+        function playArise() {
+            const audio = document.getElementById('arise-sound');
+            audio.play();
+        }
+    </script>
+
+</body>
+</html>

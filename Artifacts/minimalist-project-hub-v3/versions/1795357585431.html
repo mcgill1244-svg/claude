@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Minimalist Project Hub V3",
+  "schemaVersion": 1,
+  "description": "A premium, high-contrast, dark-mode minimalist hub website.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JINWOO.HUB</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --accent-color: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container { text-align: center; max-width: 600px; width: 100%; }
+
+        /* Image styling */
+        .jinwoo-img {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+
+        /* Sections */
+        #project-view { display: none; text-align: left; }
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: var(--surface-color);
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="arise-sound" src="sjw-arise.mp3"></audio>
+
+    <!-- Home View -->
+    <div id="home-view" class="container">
+        <img src="jinwoo.png" class="jinwoo-img" alt="Jinwoo">
+        <h1>Welcome, System User.</h1>
+        <button onclick="goToProjects()">PROJECT</button>
+    </div>
+
+    <!-- Project View -->
+    <div id="project-view" class="container">
+        <h2>Project Workspace</h2>
+        <textarea id="project-notes" placeholder="Save your project details here..."></textarea>
+        <button onclick="saveProject()">SAVE</button>
+    </div>
+
+    <script>
+        function playArise() {
+            const audio = document.getElementById('arise-sound');
+            audio.currentTime = 0;
+            audio.play();
+        }
+
+        function goToProjects() {
+            playArise();
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('project-view').style.display = 'block';
+        }
+
+        function saveProject() {
+            playArise();
+            const notes = document.getElementById('project-notes').value;
+            localStorage.setItem('myProjectData', notes);
+            alert('Project Saved to System Memory.');
+        }
+
+        // Load saved data
+        window.onload = () => {
+            const savedData = localStorage.getItem('myProjectData');
+            if (savedData) {
+                document.getElementById('project-notes').value = savedData;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Minimalist Project Hub V3",
+  "schemaVersion": 1,
+  "description": "A premium, high-contrast, dark-mode minimalist hub website.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jinwoo | Project Hub</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        nav { display: flex; justify-content: space-between; padding-bottom: 4rem; }
+        .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.5px; }
+
+        .hero { display: flex; align-items: center; gap: 4rem; padding-bottom: 5rem; }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 3rem; margin-bottom: 1rem; line-height: 1.1; }
+        .hero-text p { color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem; }
+
+        .hero-image {
+            width: 300px; height: 300px;
+            background: var(--surface-color);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #334155;
+        }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+
+        .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .project-card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="arise-sound" src="sjw-arise.mp3"></audio>
+
+    <div class="container">
+        <nav>
+            <div class="logo">JINWOO.HUB</div>
+            <div>About | Projects | Contact</div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Awaken Your Potential.</h1>
+                <p>Welcome to my hub. Everything I build, I build with purpose.</p>
+                <button onclick="playArise()">Explore Projects</button>
+            </div>
+            <div class="hero-image">
+                <img src="jinwoo.png" alt="Jinwoo">
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="project-card"><h3>Project Alpha</h3><p>Minimalist design exploration.</p></div>
+            <div class="project-card"><h3>Project Beta</h3><p>Advanced system integration.</p></div>
+        </section>
+    </div>
+
+    <script>
+        function playArise() {
+            const audio = document.getElementById('arise-sound');
+            audio.play();
+        }
+    </script>
+
+</body>
+</html>
